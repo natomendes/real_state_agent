@@ -11,6 +11,7 @@ The key files you must process are:
 * `productContext.md`: The "why" behind the project and user needs.
 * `techContext.md`: The definitive guide to our technology stack and its configuration.
 * `systemPatterns.md`: The architectural blueprints and key design decisions.
+* `VISUAL_IDENTITY.md`: The single source of truth for the project's design system.
 * `activeContext.md`: The current focus of development.
 * `progress.md`: The log of what is complete and what remains.
 

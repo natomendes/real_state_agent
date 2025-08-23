@@ -1,0 +1,22 @@
+# Development Progress: Authentication & Onboarding Cycle
+
+- [ ] **Part 1: Project Scaffolding & Initial Setup**
+  - [ ] Update Memory Bank (`activeContext.md`, `progress.md`)
+  - [ ] Add required Shadcn-ui components
+  - [ ] Define Zod validation schemas
+- [ ] **Part 2: Core Authentication Pages (Sign-Up, Sign-In)**
+  - [ ] Create routing structure and pages
+  - [ ] Implement Sign-Up UI and Server Action
+  - [ ] Implement Sign-In UI and Server Action
+- [ ] **Part 3: Password Recovery Flow**
+  - [ ] Create routing structure and pages
+  - [ ] Implement "Forgot Password" UI and Server Action
+  - [ ] Implement "Update Password" UI and Server Action
+- [ ] **Part 4: Post-Authentication Onboarding**
+  - [ ] Create onboarding page and route
+  - [ ] Implement DAL functions for organization and member creation
+  - [ ] Implement Server Action for organization creation
+- [ ] **Part 5: Application Shell & Sign-Out**
+  - [ ] Create authenticated layout (`/dashboard`)
+  - [ ] Create Header component with user dropdown and Sign-Out button
+  - [ ] Implement Sign-Out Server Action
