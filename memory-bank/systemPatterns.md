@@ -57,7 +57,7 @@ To provide an at-a-glance reference for the most critical configuration files, t
 | `styles/globals.css` | Define Tailwind 4 theme and Shadcn variables. | `@theme { --color-background: hsl(var(--background));... }` |
 | `utils/supabase/client.ts` | Initialize Supabase client for browser use. | `import { createBrowserClient } from '@supabase/ssr'; export const createClient = () => createBrowserClient(...);` |
 | `utils/supabase/server.ts` | Initialize Supabase client for server use. | `import { createServerClient } from '@supabase/ssr'; export const createClient = (cookieStore) => createServerClient(...);` |
-| `middleware.ts` | Manage Supabase session cookies for SSR. | `import { createServerClient } from '@supabase/ssr';... export async function middleware(request) {... }` |
+| `middleware.ts` | Manage Supabase session cookies and enforce onboarding flow. | `import { createServerClient } from '@supabase/ssr';... export async function middleware(request) {... }` |
 
 ---
 

@@ -1,15 +1,15 @@
-import { signout } from "@/app/(auth)/sign-in/actions";
 import Header from "@/components/layout/Header";
 import "@testing-library/jest-dom";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 
-// Mock the server action
-jest.mock("@/app/(auth)/sign-in/actions", () => ({
-  signout: jest.fn(),
+// Mock the UserNav component as we are testing the Header in isolation.
+// UserNav has its own dedicated test file.
+jest.mock("@/components/layout/UserNav", () => ({
+  UserNav: () => <div data-testid="user-nav-mock" />,
 }));
 
 describe("Header", () => {
-  it("renders the header and sign-out button", () => {
+  it("renders the header with the title and the UserNav component", () => {
     // Arrange
     render(<Header />);
 
@@ -17,21 +17,6 @@ describe("Header", () => {
     expect(
       screen.getByRole("heading", { name: /sales assistant/i })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /sign out/i })
-    ).toBeInTheDocument();
-  });
-
-  it("calls the signout action when the button is clicked", async () => {
-    // Arrange
-    render(<Header />);
-
-    // Act
-    fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
-
-    // Assert
-    await waitFor(() => {
-      expect(signout).toHaveBeenCalled();
-    });
+    expect(screen.getByTestId("user-nav-mock")).toBeInTheDocument();
   });
 });

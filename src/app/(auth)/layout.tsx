@@ -1,3 +1,4 @@
+import AuthHeader from "@/components/layout/AuthHeader";
 import React from "react";
 
 export default function AuthLayout({
@@ -6,8 +7,11 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center">
-      {children}
-    </div>
+    <>
+      <AuthHeader />
+      <main className="flex min-h-screen flex-col items-center justify-center">
+        {children}
+      </main>
+    </>
   );
 }

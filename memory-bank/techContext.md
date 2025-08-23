@@ -16,7 +16,7 @@ This document is the definitive guide to the technologies used in this project.
 ## UI & Theming: Shadcn-ui
 
 * **UI Components**: Shadcn-ui `2.7`
-* **Philosophy**: We do not import Shadcn-ui as a library. We use its CLI (`pnpm dlx shadcn@latest add [component]`) to add component source code directly into our `/components/ui` directory. **We own and modify this code**.
+* **Philosophy**: We do not import Shadcn-ui as a library. We use its CLI (`npx shadcn@latest add [component]`) to add component source code directly into our `/components/ui` directory. **We own and modify this code**.
 * **Theming**: Theming is controlled via CSS variables defined in `/styles/globals.css`.
 
 ---

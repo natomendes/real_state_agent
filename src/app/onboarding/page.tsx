@@ -40,6 +40,8 @@ export default function OnboardingPage() {
     }
   }
 
+  const { isSubmitting } = form.formState;
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center">
       <Card className="w-full max-w-md bg-bg-surface text-fg-default">
@@ -51,7 +53,7 @@ export default function OnboardingPage() {
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
                 control={form.control}
                 name="organizationName"
@@ -67,7 +69,8 @@ export default function OnboardingPage() {
               />
               <Button
                 type="submit"
-                className="w-full bg-interactive text-interactive-fg hover:brightness-95"
+                className="w-full bg-interactive text-interactive-fg hover:brightness-95 pt-2"
+                isLoading={isSubmitting}
               >
                 Create Organization
               </Button>

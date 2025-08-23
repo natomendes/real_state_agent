@@ -42,6 +42,8 @@ export default function SignInPage() {
     }
   }
 
+  const { isSubmitting } = form.formState;
+
   return (
     <Card className="w-full max-w-md bg-bg-surface text-fg-default">
       <CardHeader>
@@ -52,7 +54,7 @@ export default function SignInPage() {
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
               control={form.control}
               name="email"
@@ -86,7 +88,8 @@ export default function SignInPage() {
             />
             <Button
               type="submit"
-              className="w-full bg-interactive text-interactive-fg hover:brightness-95"
+              className="w-full bg-interactive text-interactive-fg hover:brightness-95 pt-2"
+              isLoading={isSubmitting}
             >
               Sign In
             </Button>

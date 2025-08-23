@@ -1,22 +1,25 @@
 # Development Progress: Authentication & Onboarding Cycle
 
-- [ ] **Part 1: Project Scaffolding & Initial Setup**
-  - [ ] Update Memory Bank (`activeContext.md`, `progress.md`)
-  - [ ] Add required Shadcn-ui components
-  - [ ] Define Zod validation schemas
-- [ ] **Part 2: Core Authentication Pages (Sign-Up, Sign-In)**
-  - [ ] Create routing structure and pages
-  - [ ] Implement Sign-Up UI and Server Action
-  - [ ] Implement Sign-In UI and Server Action
-- [ ] **Part 3: Password Recovery Flow**
-  - [ ] Create routing structure and pages
-  - [ ] Implement "Forgot Password" UI and Server Action
-  - [ ] Implement "Update Password" UI and Server Action
-- [ ] **Part 4: Post-Authentication Onboarding**
-  - [ ] Create onboarding page and route
-  - [ ] Implement DAL functions for organization and member creation
-  - [ ] Implement Server Action for organization creation
-- [ ] **Part 5: Application Shell & Sign-Out**
-  - [ ] Create authenticated layout (`/dashboard`)
-  - [ ] Create Header component with user dropdown and Sign-Out button
-  - [ ] Implement Sign-Out Server Action
+- [x] **Part 1: Project Scaffolding & Initial Setup**
+  - [x] Update Memory Bank (`activeContext.md`, `progress.md`)
+  - [x] Add required Shadcn-ui components
+  - [x] Define Zod validation schemas
+- [x] **Part 2: Core Authentication Pages (Sign-Up, Sign-In)**
+  - [x] Create routing structure and pages
+  - [x] Implement Sign-Up UI and Server Action
+  - [x] Implement Sign-In UI and Server Action
+- [x] **Part 3: Password Recovery Flow**
+  - [x] Create routing structure and pages
+  - [x] Implement "Forgot Password" UI and Server Action
+  - [x] Implement "Update Password" UI and Server Action
+- [x] **Part 4: Post-Authentication Onboarding**
+  - [x] Create onboarding page and route
+  - [x] Implement DAL functions for organization and member creation
+  - [x] Implement Server Action for organization creation
+- [x] **Part 5: Application Shell & Sign-Out**
+  - [x] Create authenticated layout (`/dashboard`)
+  - [x] Create Header component with user dropdown and Sign-Out button
+  - [x] Implement Sign-Out Server Action
+- [x] **Part 6: Onboarding Enforcement**
+  - [x] Add DAL function to check for organization membership
+  - [x] Implement middleware to redirect users without an organization to onboarding

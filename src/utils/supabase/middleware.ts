@@ -1,3 +1,4 @@
+import { isMemberOfAnyOrganization } from "@/lib/dal/members";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -38,6 +39,20 @@ export async function updateSession(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  if (user) {
+    const isMember = await isMemberOfAnyOrganization(user.id);
+
+    const { pathname } = request.nextUrl;
+
+    if (!isMember && pathname !== "/onboarding") {
+      return NextResponse.redirect(new URL("/onboarding", request.url));
+    }
+
+    if (isMember && pathname === "/onboarding") {
+      return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
+  }
 
   if (
     !user &&

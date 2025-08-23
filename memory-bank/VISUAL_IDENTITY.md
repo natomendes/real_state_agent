@@ -38,7 +38,7 @@ Tokens are authored in Figma variables and exported to code. **Semantic tokens**
 ### 1.2 Semantic tokens
 | Token | Light (HEX) | Light (OKLCH) | Dark (HEX) | Dark (OKLCH) | Purpose |
 |---|---|---|---|---|---|
-| `--bg-app` | `#FFFFFF` | `oklch(1 0 0)` | `#252525` | `oklch(0.147 0.004 49.25)` | App background |
+| `--bg-app` | `#FAFAFA` | `oklch(0.98511 0.00011 271.152)` | `#252525` | `oklch(0.147 0.004 49.25)` | App background |
 | `--bg-surface` | `#FFFFFF` | `oklch(1 0 0)` | `#343434` | `oklch(0.208 0.005 50.32)` | Cards, popovers |
 | `--bg-subtle` | `#F7F7F7` | `oklch(0.973 0.002 106.423)` | `#454545` | `oklch(0.273 0.005 50.32)` | Subtle containers |
 | `--fg-default` | `#252525` | `oklch(0.147 0.004 49.25)` | `#FAFAFA` | `oklch(0.985 0.001 106.423)` | Primary text |
@@ -275,9 +275,9 @@ Maintain OKLCH values in the design tokens source. When hand-editing hex, re-syn
   --radius-md: 8px;
   --radius-lg: 10px;
   --radius-xl: 14px;
-  --shadow-E1: 0 1px 2px rgba(0,0,0,.08);
-  --shadow-E2: 0 2px 8px rgba(0,0,0,.10);
-  --shadow-E3: 0 6px 16px rgba(0,0,0,.12);
+  --shadow-e1: 0 1px 2px rgba(0,0,0,.08);
+  --shadow-e2: 0 2px 8px rgba(0,0,0,.10);
+  --shadow-e3: 0 6px 16px rgba(0,0,0,.12);
   --transition-standard: cubic-bezier(.2,0,0,1);
   --transition-decel: cubic-bezier(.05,.7,.1,1);
   --transition-accel: cubic-bezier(.3,0,.8,.15);

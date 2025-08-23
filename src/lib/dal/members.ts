@@ -20,3 +20,24 @@ export async function createInitialMember(
     throw new Error(error.message);
   }
 }
+
+export async function isMemberOfAnyOrganization(
+  userId: string
+): Promise<boolean> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("members")
+    .select("id")
+    .eq("profile_id", userId)
+    .limit(1);
+
+  if (error) {
+    // It's generally better to log the error and not expose DB errors to the client
+    console.error("Error checking organization membership:", error.message);
+    // Depending on security policy, you might want to return true to fail-safe
+    return false;
+  }
+
+  return data && data.length > 0;
+}
