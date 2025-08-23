@@ -15,8 +15,8 @@ All interactions with Supabase must follow these security and architectural patt
 
 The project uses the `@supabase/ssr` package, which provides different client initializers for different contexts.
 
-* For **server-side** code (Server Components, Server Actions, Route Handlers), you **MUST** use the `createClient` function exported from `@/lib/supabase/server.ts`. This function requires the `cookies` object from `next/headers`.
-* For **client-side** code (Client Components), you **MUST** use the `createClient` function exported from `@/lib/supabase/client.ts`.
+* For **server-side** code (Server Components, Server Actions, Route Handlers), you **MUST** use the `createClient` function exported from `@/utils/supabase/server.ts`. This function requires the `cookies` object from `next/headers`.
+* For **client-side** code (Client Components), you **MUST** use the `createClient` function exported from `@/utils/supabase/client.ts`.
 
 ---
 
@@ -30,5 +30,5 @@ The project uses the `@supabase/ssr` package, which provides different client in
 
 ## Environment Variable Security
 
-* The `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are considered public and are safe to be exposed on the client.
+* The `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are considered public and are safe to be exposed on the client.
 * The `SUPABASE_SERVICE_ROLE_KEY`, which bypasses all RLS policies, is a highly sensitive secret. It must ONLY be used on the server and **MUST NEVER** be prefixed with `NEXT_PUBLIC_`.

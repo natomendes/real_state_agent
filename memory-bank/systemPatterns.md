@@ -55,6 +55,6 @@ To provide an at-a-glance reference for the most critical configuration files, t
 | :--- | :--- | :--- |
 | `next.config.mjs` | Enable Turbopack for faster builds. | `const nextConfig = { turbopack: { rules: {... } } }; export default nextConfig;` |
 | `styles/globals.css` | Define Tailwind 4 theme and Shadcn variables. | `@theme { --color-background: hsl(var(--background));... }` |
-| `lib/supabase/client.ts` | Initialize Supabase client for browser use. | `import { createBrowserClient } from '@supabase/ssr'; export const createClient = () => createBrowserClient(...);` |
-| `lib/supabase/server.ts` | Initialize Supabase client for server use. | `import { createServerClient } from '@supabase/ssr'; export const createClient = (cookieStore) => createServerClient(...);` |
+| `utils/supabase/client.ts` | Initialize Supabase client for browser use. | `import { createBrowserClient } from '@supabase/ssr'; export const createClient = () => createBrowserClient(...);` |
+| `utils/supabase/server.ts` | Initialize Supabase client for server use. | `import { createServerClient } from '@supabase/ssr'; export const createClient = (cookieStore) => createServerClient(...);` |
 | `middleware.ts` | Manage Supabase session cookies for SSR. | `import { createServerClient } from '@supabase/ssr';... export async function middleware(request) {... }` |

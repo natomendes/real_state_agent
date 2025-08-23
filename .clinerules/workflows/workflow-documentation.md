@@ -80,3 +80,6 @@ For particularly complex or non-obvious blocks of logic, add inline comments to 
 > **CRITICAL**: After making significant code changes, you **must remember to update** any relevant project documentation. This includes, but is not limited to, the files in the `/memory-bank/` directory.
 >
 > Pay special attention to updating `systemPatterns.md` if an architectural decision has changed, and `progress.md` to reflect the new state of the project.
+
+## Guidelines
+- You should NEVER at any cost modify any implemetation when running this workflow. Only document it.

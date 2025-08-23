@@ -49,5 +49,5 @@ This document is the definitive guide to the technologies used in this project.
 
 ## Environment Variables 🔑
 
-* `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are used for client-side initialization.
+* `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are used for client-side initialization.
 * `SUPABASE_SERVICE_ROLE_KEY` is a server-only secret and **MUST NOT** be prefixed with `NEXT_PUBLIC_`.
