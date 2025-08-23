@@ -58,3 +58,87 @@ To provide an at-a-glance reference for the most critical configuration files, t
 | `utils/supabase/client.ts` | Initialize Supabase client for browser use. | `import { createBrowserClient } from '@supabase/ssr'; export const createClient = () => createBrowserClient(...);` |
 | `utils/supabase/server.ts` | Initialize Supabase client for server use. | `import { createServerClient } from '@supabase/ssr'; export const createClient = (cookieStore) => createServerClient(...);` |
 | `middleware.ts` | Manage Supabase session cookies for SSR. | `import { createServerClient } from '@supabase/ssr';... export async function middleware(request) {... }` |
+
+---
+
+## 💾 Database Schema
+
+The database is designed around a multi-tenant, Role-Based Access Control (RBAC) model to ensure data isolation and security between different organizations.
+
+### Entity Relationship Diagram (ERD)
+
+```mermaid
+erDiagram
+    auth.users ||--o{ profiles : "has one"
+    organizations ||--o{ members : "has many"
+    profiles ||--o{ members : "has many"
+    roles ||--o{ members : "has many"
+    roles ||--|{ role_permissions : "has many"
+    permissions ||--|{ role_permissions : "has many"
+
+    organizations {
+        UUID id PK "Organization's unique identifier"
+        TEXT name "Unique name of the organization"
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        TIMESTAMPTZ deleted_at
+        UUID created_by FK
+        UUID updated_by FK
+    }
+
+    profiles {
+        UUID id PK, FK "References auth.users.id"
+        TEXT full_name
+        TEXT avatar_url
+        TIMESTAMPTZ updated_at
+    }
+
+    members {
+        UUID id PK "Membership's unique identifier"
+        UUID organization_id FK "References organizations.id"
+        UUID profile_id FK "References profiles.id"
+        UUID role_id FK "References roles.id"
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        UUID created_by FK
+        UUID updated_by FK
+    }
+
+    roles {
+        UUID id PK "Role's unique identifier"
+        TEXT name "Unique name of the role (e.g., Admin)"
+        TEXT description
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        TIMESTAMPTZ deleted_at
+        UUID created_by FK
+        UUID updated_by FK
+    }
+
+    permissions {
+        UUID id PK "Permission's unique identifier"
+        TEXT name "Unique name in 'resource:action' format"
+        TEXT description
+        TIMESTAMPTZ created_at
+    }
+
+    role_permissions {
+        UUID role_id PK, FK "References roles.id"
+        UUID permission_id PK, FK "References permissions.id"
+    }
+```
+
+### Core Tables
+
+*   **`organizations`**: Represents a tenant in the system. All primary data is associated with an organization to create data silos.
+*   **`profiles`**: Extends the `auth.users` table with public-facing user information. A profile is automatically created for each new user via a database trigger.
+*   **`roles`**: Defines the named roles that can be assigned to users within an organization (e.g., "Manager", "Salesperson").
+*   **`permissions`**: Defines granular actions that can be performed in the system, following a `resource:action` naming convention (e.g., `campaigns:create`).
+*   **`role_permissions`**: A many-to-many join table that assigns a set of permissions to a specific role.
+*   **`members`**: The central table that connects a user (`profile_id`) to an `organization_id` and assigns them a `role_id`. This table is the cornerstone of the multi-tenancy and authorization model.
+
+### Security & Auditing
+
+*   **Row Level Security (RLS)**: All tables have RLS enabled. Policies ensure that a user can only view or modify data that belongs to an organization they are a member of.
+*   **Audit Trails**: Key tables (`organizations`, `roles`, `members`) include `created_by` and `updated_by` columns to track which user made changes.
+*   **Soft Deletes**: The `organizations` and `roles` tables have a `deleted_at` column, allowing them to be archived without permanent data loss.
