@@ -18,7 +18,8 @@ export async function createOrganization(
     .single();
 
   if (error) {
-    throw new Error(error.message);
+    console.error(error);
+    throw error;
   }
 
   return data;

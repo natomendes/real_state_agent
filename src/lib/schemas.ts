@@ -2,6 +2,9 @@ import { z } from "zod";
 
 export const SignUpSchema = z
   .object({
+    fullName: z
+      .string()
+      .min(3, { message: "Full name must be at least 3 characters." }),
     email: z.string().email({ message: "Please enter a valid email address." }),
     password: z
       .string()

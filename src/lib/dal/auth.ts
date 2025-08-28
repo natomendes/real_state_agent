@@ -43,6 +43,11 @@ export async function signUp(values: z.infer<typeof SignUpSchema>) {
   const { error } = await supabase.auth.signUp({
     email: values.email,
     password: values.password,
+    options: {
+      data: {
+        full_name: values.fullName,
+      },
+    },
   });
 
   if (error) {

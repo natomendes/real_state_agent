@@ -8,6 +8,8 @@ const createJestConfig = nextJest({
 
 // Add any custom config to be passed to Jest
 const config: Config = {
+  roots: ["<rootDir>/src", "<rootDir>/tests"],
+  testMatch: ["<rootDir>/tests/**/*.test.ts?(x)"],
   coverageProvider: "v8",
   testEnvironment: "jsdom",
   // Add more setup options before each test is run

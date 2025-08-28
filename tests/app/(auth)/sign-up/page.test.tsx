@@ -46,6 +46,7 @@ describe("SignUpPage", () => {
     expect(
       screen.getByRole("heading", { name: /create an account/i })
     ).toBeInTheDocument();
+    expect(screen.getByLabelText(/full name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^password$/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/confirm password/i)).toBeInTheDocument();
@@ -63,6 +64,9 @@ describe("SignUpPage", () => {
     render(<SignUpPage />);
 
     // Act
+    fireEvent.change(screen.getByLabelText(/full name/i), {
+      target: { value: "John Doe" },
+    });
     fireEvent.change(screen.getByLabelText(/email/i), {
       target: { value: "test@example.com" },
     });
@@ -77,6 +81,7 @@ describe("SignUpPage", () => {
     // Assert
     await waitFor(() => {
       expect(signup).toHaveBeenCalledWith({
+        fullName: "John Doe",
         email: "test@example.com",
         password: "password123",
         confirmPassword: "password123",
@@ -96,6 +101,9 @@ describe("SignUpPage", () => {
     render(<SignUpPage />);
 
     // Act
+    fireEvent.change(screen.getByLabelText(/full name/i), {
+      target: { value: "John Doe" },
+    });
     fireEvent.change(screen.getByLabelText(/email/i), {
       target: { value: "test@example.com" },
     });
@@ -121,6 +129,9 @@ describe("SignUpPage", () => {
     render(<SignUpPage />);
 
     // Act
+    fireEvent.change(screen.getByLabelText(/full name/i), {
+      target: { value: "Jo" },
+    });
     fireEvent.change(screen.getByLabelText(/email/i), {
       target: { value: "invalid-email" },
     });
@@ -134,6 +145,9 @@ describe("SignUpPage", () => {
 
     // Assert
     await waitFor(() => {
+      expect(
+        screen.getByText(/full name must be at least 3 characters/i)
+      ).toBeInTheDocument();
       expect(
         screen.getByText(/please enter a valid email address/i)
       ).toBeInTheDocument();
