@@ -23,6 +23,7 @@ export async function createOrganizationAction(
     const organization = await createOrganization(values, user.id);
     await createInitialMember(organization.id, user.id);
   } catch (error) {
+    console.log(error);
     return {
       error: true,
       message: (error as Error).message,

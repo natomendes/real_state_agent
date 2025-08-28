@@ -1,18 +1,29 @@
 import { createClient } from "@/utils/supabase/server";
 
-// This constant would ideally come from a database query or a config file
-const DEFAULT_ADMIN_ROLE_ID = "your-default-admin-role-id"; // TODO: Replace with actual role ID
-
 export async function createInitialMember(
   organizationId: string,
   userId: string
 ) {
   const supabase = await createClient();
 
+  // Fetch the ID of the 'Admin' role from the database.
+  // This makes the function resilient to changes in the actual UUID.
+  const { data: adminRole, error: roleError } = await supabase
+    .from("roles")
+    .select("id")
+    .eq("name", "Admin")
+    .single();
+
+  if (roleError || !adminRole) {
+    throw new Error(
+      "Default 'Admin' role not found. Please seed the database."
+    );
+  }
+
   const { error } = await supabase.from("members").insert({
     organization_id: organizationId,
     profile_id: userId,
-    role_id: DEFAULT_ADMIN_ROLE_ID,
+    role_id: adminRole.id,
     created_by: userId,
   });
 
